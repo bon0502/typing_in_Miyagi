@@ -22,13 +22,15 @@
     </div>
 
     <!-- 入力フォーム -->
-    <input type="text"
-           id="typing-input"
-           class="form-control text-center"
-           style="font-size: 1.5rem; letter-spacing: 0.2em; font-family: monospace;"
-           autocomplete="off"
-           autofocus>
+    <div class="typing-input-wrapper">
+      <div id="input-ghost" class="typing-input-ghost" aria-hidden="true"></div>
 
+      <input type="text"
+             id="typing-input"
+             class="form-control typing-input"
+             autocomplete="off"
+             autofocus>
+    </div>
     <!-- ミスカウント表示 -->
     <div class="text-center mt-3">
       <span class="badge bg-warning">ミス: <span id="miss-count">0</span>回</span>
@@ -66,6 +68,40 @@
   .pending {
     color: #6c757d;
   }
+
+  .typing-input-wrapper {
+    position: relative;
+    background-color: #fff;
+    border-radius: 0.375rem;
+  }
+
+  .typing-input-wrapper .typing-input,
+  .typing-input-wrapper .typing-input-ghost {
+    font-family: monospace;
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid transparent;
+    text-align: left;
+  }
+
+  .typing-input-wrapper .typing-input,
+  .typing-input-wrapper .typing-input:focus {
+    position: relative;
+    background-color: transparent;
+    border-color: #ced4da;
+  }
+
+  .typing-input-wrapper .typing-input-ghost {
+    position: absolute;
+    inset: 0;
+    color: #ced4da;
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
 </style>
 
 <script>
@@ -74,6 +110,7 @@
     const answerTextElement = document.getElementById('answer-text');
     const correctAnswer = document.getElementById('correct-answer').value;
     const missCountElement = document.getElementById('miss-count');
+    const ghostElement = document.getElementById('input-ghost');
 
     let currentIndex = 0;
     let missCount = 0;
@@ -126,6 +163,12 @@
       }
 
       answerTextElement.innerHTML = html;
+
+      const typedSpan = document.createElement('span');
+      typedSpan.style.visibility = 'hidden';
+      typedSpan.textContent = correctAnswer.slice(0, currentIndex);
+      ghostElement.replaceChildren(typedSpan, correctAnswer.slice(currentIndex));
+      console.log('ghost確認:', ghostElement, 'correctAnswer =', correctAnswer); // 確認用
     }
 
     // ミスタイプ時の表示
@@ -142,6 +185,7 @@
     function handleCorrectAnswer() {
       answerTextElement.innerHTML = `<span class="correct">${correctAnswer}</span>`;
       inputElement.disabled = true;
+      ghostElement.textContent = '';
 
       setTimeout(() => {
         alert(`正解です！\nミス回数: ${missCount}回`);
