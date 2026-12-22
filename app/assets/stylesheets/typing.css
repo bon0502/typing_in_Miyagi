@@ -277,3 +277,13 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   margin-bottom: 0.5rem;
 }
+
+.answer-ghost {
+  color: #aaa;          /* 未入力部分は灰色 */
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.answer-ghost .ghost-typed {
+  color: green;         /* 入力済みの部分は緑 */
+}

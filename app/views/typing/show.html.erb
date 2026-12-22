@@ -30,6 +30,7 @@
   <div class="typing-area hidden" id="typing-area">
     <p class="question" id="question-text"></p>
     <p class="question-meaning" id="question-meaning"></p>
+    <p class="answer-ghost" id="answer-ghost"></p>
     <input type="text" id="typing-input" class="typing-input" placeholder="ここに入力してください">
     <div class="result" id="result"></div>
   </div>
@@ -69,6 +70,7 @@
   const typingArea = document.getElementById('typing-area');
   const progressBar = document.getElementById('progress');
   const resultModal = document.getElementById('result-modal');
+  const ghostElement = document.getElementById('answer-ghost');
 
   let currentQuestionIndex = 0; // 現在の問題番号
   let comboCount = 0;
@@ -102,6 +104,31 @@
     window.location.href = '/selections';
   });
 
+  document.getElementById('back-button').addEventListener('click', () => {
+    window.location.href = '/selections';
+  });
+
+  // 答えを1文字ずつ表示し、入力済みの部分を緑にする
+  function renderGhost(userInput) {
+    const currentQuestion = questions[currentQuestionIndex];
+    if (!currentQuestion) return;
+
+    // 入力と先頭が一致する答えがあればそれを、なければ最初の答えを表示
+    const target =
+      currentQuestion.answers.find(answer => answer.startsWith(userInput)) ||
+      currentQuestion.answers[0];
+
+    ghostElement.textContent = '';
+    [...target].forEach((char, i) => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      if (i < userInput.length && userInput[i] === char) {
+        span.classList.add('ghost-typed');
+      }
+      ghostElement.appendChild(span);
+    });
+  }
+
   // 問題を表示する関数
   function displayQuestion() {
     if (currentQuestionIndex >= questions.length) {
@@ -119,6 +146,7 @@
 
     input.value = '';
     result.textContent = '';
+    renderGhost('');
 
     // プログレスバーを更新
     const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
@@ -159,6 +187,8 @@
   input.addEventListener('input', () => {
     const currentQuestion = questions[currentQuestionIndex];
     const userInput = input.value.trim();
+
+    renderGhost(userInput);
 
     // 正解判定（複数の答えに対応）
     const isCorrect = currentQuestion.answers.some(answer => userInput === answer);

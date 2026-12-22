@@ -1,27 +1,25 @@
 <% content_for(:title, "プロフィール編集") %>
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-4">
-      <h1 class="text-emerald-900 text-xl font-bold">プロフィール編集</h1>
+<div class="max-w-md mx-auto px-4">
+  <h1 class="text-emerald-900 text-3xl font-bold mt-10 mb-4 text-center">プロフィール編集</h1>
 
-      <%= form_with model: @user, url: user_setting_path, method: :patch, local: true do |form| %>
+  <%= form_with model: @user, url: user_setting_path, method: :patch, local: true do |form| %>
 
-        <div class="mb-3">
-          <%= form.label :nickname, "ニックネーム", class: "block mb-1" %>
-          <%= form.text_field :nickname, class: "w-64 shadow appearance-none border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded", required: true %>
-        </div>
-
-        <div class="mb-3">
-          <%= form.label :email, "メールアドレス", class: "block mb-1" %>
-          <%= form.email_field :email, class: "w-64 shadow appearance-none border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded", required: true %>
-        </div>
-
-        <div class="mb-3">
-          <%= form.submit "更新", class: "bg-emerald-500 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" %>
-        </div>
-      <% end %>
-
-      <%= link_to 'プロフィールに戻る', user_setting_path, class: 'btn btn-secondary' %>
+    <div class="mb-6">
+      <%= form.label :nickname, "ニックネーム", class: "block mb-1" %>
+      <%= form.text_field :nickname, class: "w-full shadow appearance-none border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded", required: true %>
     </div>
+
+    <div class="mb-6">
+      <%= form.label :email, "メールアドレス", class: "block mb-1" %>
+      <%= form.email_field :email, class: "w-full shadow appearance-none border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded", required: true %>
+    </div>
+
+    <div class="mb-4 flex justify-end">
+      <%= form.submit "更新", class: "bg-emerald-500 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" %>
+    </div>
+  <% end %>
+
+  <div class="mt-4 text-center">
+    <%= link_to 'プロフィールに戻る', user_setting_path, class: 'text-gray-500 hover:text-gray-700 underline' %>
   </div>
 </div>
